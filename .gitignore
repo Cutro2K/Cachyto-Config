@@ -1,0 +1,38 @@
+# Ignore everything in ~/.config by default (whitelist mode)
+/*
+
+# Track gitignore and docs
+!/.gitignore
+!/README.md
+
+# Window Manager & Shell Desktop Stack
+!/hypr/
+!/waybar/
+!/rofi/
+!/swaync/
+!/matugen/
+!/noctalia/
+!/wlogout/
+
+# Terminals, Shell & TUI Tools
+!/kitty/
+!/alacritty/
+!/fish/
+!/starship.toml
+!/btop/
+!/yazi/
+!/fastfetch/
+
+# GTK & Qt Theming
+!/gtk-3.0/
+!/gtk-4.0/
+!/qt5ct/
+!/qt6ct/
+!/kdeglobals
+
+# Exclude runtime/state/cache files inside tracked directories
+/fish/fish_variables
+*.log
+*.bak
+*~
+.DS_Store
