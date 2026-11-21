@@ -129,8 +129,12 @@ case "$EXT" in
         pkill -x mpvpaper >/dev/null 2>&1 || true
         if ! pgrep -x awww-daemon >/dev/null 2>&1; then
             awww-daemon >/dev/null 2>&1 &
-            sleep 0.4
         fi
+        # Wait up to 3s for awww-daemon socket to be ready (prevents cold-boot race)
+        for _ in $(seq 1 30); do
+            awww query >/dev/null 2>&1 && break
+            sleep 0.1
+        done
         awww img "$WALLPAPER" \
             --transition-type grow \
             --transition-pos 0.5,0.5 \
