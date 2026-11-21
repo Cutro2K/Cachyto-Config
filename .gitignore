@@ -1,9 +1,11 @@
 # Ignore everything in ~/.config by default (whitelist mode)
 /*
 
-# Track gitignore and docs
+# Track gitignore, agent guide, scripts and docs
 !/.gitignore
+!/.AGENT
 !/README.md
+!/scripts/
 
 # Window Manager & Shell Desktop Stack
 !/hypr/

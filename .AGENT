@@ -1,0 +1,163 @@
+# .AGENT — Guía de Ricing Modular (CachyOS + Hyprland + Matugen)
+
+Este archivo documenta la arquitectura, el workflow y el sistema de variables de colores de estos dotfiles (`~/.config`, enlazado en `~/dotfiles`). Cualquier agente o cambio manual debe seguir estas convenciones para mantener todo el escritorio sincronizado dinámicamente con el wallpaper.
+
+---
+
+## 1. Entorno y Stack Modular
+
+* **SO:** CachyOS Linux (Wayland + Hyprland con configuración modular en Lua en `~/.config/hypr/hyprland.lua`).
+* **Repositorio de dotfiles:** `~/.config` (symlink en `~/dotfiles`), con `.gitignore` en modo *whitelist*.
+* **Stack instalado:**
+  * **Colores dinámicos:** `matugen` (v4.x, Material You / M3)
+  * **Wallpaper:** `awww` + `awww-daemon` *(renombre oficial de `swww`)*
+  * **Barra:** `waybar`
+  * **Launcher / Menús:** `rofi` (v2.1+, soporte nativo Wayland)
+  * **Notificaciones:** `swaync`
+  * **Pantalla de bloqueo:** `hyprlock`
+  * **Terminal / Shell / TUI:** `kitty`, `alacritty`, `fish`, `starship`, `yazi`, `btop`, `fastfetch`
+  * **Capturas / Portapapeles:** `grim`, `slurp`, `wl-copy`
+
+> **Regla de seguridad (`greetd`):** El login gráfico actual usa `noctalia-greeter`. **Nunca** desinstalar `noctalia` / `noctalia-greeter` sin haber configurado y probado antes otro greeter en `greetd` (ej. `tuigreet`).
+
+---
+
+## 2. Workflow de Migración y Desarrollo
+
+1. **Fase 0 — Respaldo (Completada):**
+   * Repo Git inicializado en `~/.config` con commit base (`f3a9161`).
+   * Hacer commits pequeños antes y después de cada bloque de cambios (`git status`, `git add -A`, `git commit -m "..."`).
+2. **Fase 1 — Instalación del Stack (Completada):**
+   * Todos los binarios instalados y verificados.
+3. **Fase 2 — Pipeline Wallpaper + Matugen (Completada):**
+   * Wallpapers en `~/Pictures/Wallpapers/`.
+   * Plantillas en `~/.config/matugen/templates/` y config en `~/.config/matugen/config.toml`.
+   * Script orquestador en `~/.config/scripts/wallpaper-theme.sh`.
+4. **Fase 3 — Configs base del stack modular (Siguiente):**
+   * Crear configs funcionales y estilizadas para `waybar`, `rofi`, `swaync`, `hyprlock`, `starship` y `yazi`, **importando siempre** los archivos de colores generados por Matugen (cero colores HEX hardcodeados).
+5. **Fase 4 — Switch en Hyprland (Desactivar Noctalia en sesión):**
+   * Editar `~/.config/hypr/config/autostart.lua`: comentar `noctalia` y arrancar `awww-daemon`, `waybar`, `swaync` (y agente polkit si se instala `hyprpolkitagent`).
+   * Editar `~/.config/hypr/config/binds.lua`: apuntar atajos a `rofi`, `swaync-client`, `hyprlock`, `~/.config/scripts/wallpaper-theme.sh`, `grim`/`slurp`.
+   * Editar `~/.config/hypr/hyprland.lua` y `decorations.lua`: requerir `config.matugen-colors` y usar `COLORS.*`.
+   * Cambiar `kitty.conf` (`include themes/matugen.conf`) y `gtk-3.0/gtk.css` + `gtk-4.0/gtk.css` (`@import url("matugen.css");`).
+6. **Fase 5 — Ricing fino y pulido:**
+   * Ajustar `starship.toml`, `yazi`, `fastfetch`, `btop`, animaciones y reglas de ventana.
+
+---
+
+## 3. Pipeline de Colores Dinámicos
+
+```text
+~/Pictures/Wallpapers/*
+        │
+        ▼
+~/.config/scripts/wallpaper-theme.sh [--random | /ruta/img | (Rofi picker)] [--mode dark|light]
+        │
+        ├──► Guarda ruta en ~/.cache/current_wallpaper y symlink ~/.cache/current_wallpaper.img
+        ├──► awww img <wallpaper> (transición animada)
+        ├──► matugen image <wallpaper> --source-color-index 0 -m <mode>
+        │       ├──► ~/.config/hypr/config/matugen-colors.lua
+        │       ├──► ~/.config/hypr/hyprlock-colors.conf
+        │       ├──► ~/.config/waybar/colors.css          (post_hook: pkill -USR2 waybar)
+        │       ├──► ~/.config/rofi/colors.rasi
+        │       ├──► ~/.config/swaync/colors.css          (post_hook: swaync-client -rs)
+        │       ├──► ~/.config/kitty/themes/matugen.conf  (post_hook: pkill -USR1 kitty)
+        │       ├──► ~/.config/gtk-3.0/matugen.css
+        │       └──► ~/.config/gtk-4.0/matugen.css
+        └──► hyprctl reload
+```
+
+**Importante (Matugen 4.x):** Siempre pasar `--source-color-index 0` en scripts no interactivos para evitar que Matugen se quede esperando selección manual en terminal.
+
+---
+
+## 4. Variables de Colores Definidas (Referencia Oficial)
+
+**Regla:** Ninguna configuración de aplicación debe hardcodear colores HEX. Siempre importar el archivo generado por Matugen y usar estas variables semánticas:
+
+### 4.1. Guía semántica (cuándo usar cada token)
+
+| Token base | Uso recomendado en UI |
+| :--- | :--- |
+| `background` / `surface` | Fondo principal de barras, ventanas, popups y terminal |
+| `surface_dim` / `surface_container_lowest` | Fondos más profundos (bandejas, barra de tabs inactiva) |
+| `surface_container_low` | Paneles laterales, fondos secundarios |
+| `surface_container` | Tarjetas, módulos de Waybar, cajas de notificación |
+| `surface_container_high` / `highest` | Estados *hover*, inputs activos, elementos elevados |
+| `on_surface` / `on_background` | Texto principal e íconos activos |
+| `on_surface_variant` | Texto secundario, subtítulos, íconos inactivos |
+| `primary` | Color de acento principal (borde activo, workspace activo, selección) |
+| `on_primary` | Texto/ícono encima de un fondo `primary` |
+| `primary_container` / `on_primary_container` | Píldoras suaves de acento / su texto |
+| `secondary` / `on_secondary` | Acento secundario (estados alternativos, hover de acento) |
+| `secondary_container` / `on_secondary_container` | Badges o chips secundarios |
+| `tertiary` / `on_tertiary` | Acento terciario (resaltados especiales, multimedia/clima) |
+| `error` / `on_error` | Alertas, batería crítica, errores, botón de cerrar/apagar |
+| `outline` | Bordes marcados, divisores visibles |
+| `outline_variant` | Bordes sutiles, borde de ventana inactiva en Hyprland |
+| `shadow` / `scrim` | Sombras y velos oscuros de fondo |
+| `inverse_surface` / `inverse_on_surface` | Tooltips o elementos invertidos de alto contraste |
+
+---
+
+### 4.2. Cómo importar y usar las variables por aplicación
+
+#### A. Waybar (`~/.config/waybar/style.css`) y SwayNC (`~/.config/swaync/style.css`)
+```css
+@import "colors.css";
+
+window {
+    background-color: @surface;
+    color: @on_surface;
+}
+.active {
+    background-color: @primary;
+    color: @on_primary;
+}
+```
+*Variables disponibles (`@define-color` con `snake_case`):*
+`@background`, `@on_background`, `@surface`, `@surface_dim`, `@surface_bright`, `@surface_container_lowest`, `@surface_container_low`, `@surface_container`, `@surface_container_high`, `@surface_container_highest`, `@surface_variant`, `@on_surface`, `@on_surface_variant`, `@primary`, `@on_primary`, `@primary_container`, `@on_primary_container`, `@secondary`, `@on_secondary`, `@secondary_container`, `@on_secondary_container`, `@tertiary`, `@on_tertiary`, `@tertiary_container`, `@on_tertiary_container`, `@error`, `@on_error`, `@error_container`, `@on_error_container`, `@outline`, `@outline_variant`, `@shadow`, `@scrim`, `@inverse_surface`, `@inverse_on_surface`, `@inverse_primary`.
+
+#### B. Rofi (`~/.config/rofi/config.rasi`)
+```css
+@import "colors.rasi"
+
+window {
+    background-color: @surface;
+    border-color: @primary;
+}
+element selected {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+```
+*Variables disponibles (`kebab-case`):*
+`@background`, `@on-background`, `@surface`, `@surface-dim`, `@surface-bright`, `@surface-container-lowest`, `@surface-container-low`, `@surface-container`, `@surface-container-high`, `@surface-container-highest`, `@surface-variant`, `@on-surface`, `@on-surface-variant`, `@primary`, `@on-primary`, `@primary-container`, `@on-primary-container`, `@secondary`, `@on-secondary`, `@secondary-container`, `@on-secondary-container`, `@tertiary`, `@on-tertiary`, `@tertiary-container`, `@on-tertiary-container`, `@error`, `@on-error`, `@error-container`, `@on-error-container`, `@outline`, `@outline-variant`, `@inverse-surface`, `@inverse-on-surface`, `@inverse-primary`.
+
+#### C. Hyprland Lua (`~/.config/hypr/hyprland.lua` & `decorations.lua`)
+```lua
+require("config.matugen-colors")
+-- Uso en decorations.lua:
+-- active_border = { colors = { COLORS.primary, COLORS.tertiary }, angle = 45 }
+-- inactive_border = COLORS.outline_variant
+```
+*Tabla global `COLORS` (`snake_case`, formato `rgba(rrggbbaa)`):*
+`COLORS.background`, `COLORS.on_background`, `COLORS.surface`, `COLORS.surface_dim`, `COLORS.surface_bright`, `COLORS.surface_container_lowest`, `COLORS.surface_container_low`, `COLORS.surface_container`, `COLORS.surface_container_high`, `COLORS.surface_container_highest`, `COLORS.surface_variant`, `COLORS.on_surface`, `COLORS.on_surface_variant`, `COLORS.primary`, `COLORS.on_primary`, `COLORS.primary_container`, `COLORS.on_primary_container`, `COLORS.secondary`, `COLORS.on_secondary`, `COLORS.secondary_container`, `COLORS.on_secondary_container`, `COLORS.tertiary`, `COLORS.on_tertiary`, `COLORS.tertiary_container`, `COLORS.on_tertiary_container`, `COLORS.error`, `COLORS.on_error`, `COLORS.error_container`, `COLORS.on_error_container`, `COLORS.outline`, `COLORS.outline_variant`, `COLORS.shadow`, `COLORS.scrim`, `COLORS.inverse_surface`, `COLORS.inverse_on_surface`, `COLORS.inverse_primary`.
+
+#### D. Hyprlock (`~/.config/hypr/hyprlock.conf`)
+```ini
+source = ~/.config/hypr/hyprlock-colors.conf
+```
+*Variables disponibles (`$snake_case`):*
+`$wallpaper_path`, `$background`, `$on_background`, `$surface`, `$surface_alpha`, `$surface_container`, `$surface_container_high`, `$on_surface`, `$on_surface_variant`, `$primary`, `$on_primary`, `$primary_container`, `$on_primary_container`, `$secondary`, `$tertiary`, `$error`, `$outline`, `$outline_variant`.
+
+#### E. Kitty, Starship y Yazi
+* **Kitty:** Incluir `include themes/matugen.conf` en `~/.config/kitty/kitty.conf`. Define `background`, `foreground`, `cursor`, `selection_*`, `tab_bar_*` y la paleta ANSI (`color0`–`color15`).
+* **Starship & Yazi:** Usar colores ANSI nombrados (`blue`, `magenta`, `cyan`, `green`, `yellow`, `red`, `white`, `black`, `bright-black`) en lugar de HEX fijos, para que hereden automáticamente la paleta que Matugen inyecta en Kitty.
+
+#### F. GTK 3 & GTK 4 (`~/.config/gtk-3.0/gtk.css` y `~/.config/gtk-4.0/gtk.css`)
+```css
+@import url("matugen.css");
+```
+*Variables Libadwaita/GTK definidas:*
+`@accent_color`, `@accent_fg_color`, `@accent_bg_color`, `@window_bg_color`, `@window_fg_color`, `@headerbar_bg_color`, `@headerbar_fg_color`, `@popover_bg_color`, `@popover_fg_color`, `@view_bg_color`, `@view_fg_color`, `@card_bg_color`, `@card_fg_color`, `@sidebar_bg_color`, `@sidebar_fg_color`, `@sidebar_border_color`, `@destructive_bg_color`, `@destructive_fg_color`.
