@@ -114,8 +114,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { loc
 -------------------
 
 -- Screen Capture (grim + slurp + wl-copy)
-hl.bind("Print",               hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh region"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh full"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh region"))
+hl.bind("Print",                   hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh region"))
+hl.bind(mainMod .. " + Print",     hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh full"))
 
 -- Dynamic Wallpaper & Matugen Theming
 hl.bind(mainMod .. " + SHIFT + W",   hl.dsp.exec_cmd("~/.config/scripts/wallpaper-theme.sh"))
@@ -149,5 +150,5 @@ hl.bind(mainMod .. " + mouse_down",            hl.dsp.focus({ workspace = "m-1" 
 hl.bind(mainMod .. " + mouse_up",              hl.dsp.focus({ workspace = "m+1" }))
 
 -- Special workspace (scratchpad)
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }))
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special())
+hl.bind(mainMod .. " + SHIFT + " .. digitCode(0), hl.dsp.window.move({ workspace = "special" }))
+hl.bind(mainMod .. " + S",                        hl.dsp.workspace.toggle_special())
