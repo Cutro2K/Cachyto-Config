@@ -1,0 +1,87 @@
+/* Rofi Wayland configuration powered by Matugen variables (see ~/.config/.AGENT) */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "󰀻  Apps";
+    display-run: "󰆍  Run";
+    display-window: "󰖯  Ventanas";
+    drun-display-format: "{name}";
+    window-format: "{w} · {c} · {t}";
+    font: "MesloLGS Nerd Font 12";
+}
+
+@theme "/dev/null"
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @on-surface;
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 640px;
+    background-color: @surface;
+    border: 2px solid;
+    border-color: @primary;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @surface-container-high;
+    border: 1px solid;
+    border-color: @outline-variant;
+    border-radius: 12px;
+    padding: 12px 16px;
+    spacing: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @primary;
+    font: "MesloLGS Nerd Font Bold 12";
+}
+
+entry {
+    placeholder: "Buscar...";
+    placeholder-color: @on-surface-variant;
+    text-color: @on-surface;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: false;
+    spacing: 6px;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px 14px;
+    spacing: 14px;
+    border-radius: 10px;
+    background-color: @surface-container-low;
+}
+
+element selected.normal {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+element-icon {
+    size: 40px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}

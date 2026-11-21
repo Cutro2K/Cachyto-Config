@@ -1,0 +1,152 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 8,
+
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock",
+        "mpris"
+    ],
+    "modules-right": [
+        "custom/wallpaper",
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "tray",
+        "custom/notification"
+    ],
+
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip-format": "Abrir aplicaciones (Rofi)",
+        "on-click": "rofi -show drun"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "format-icons": {
+            "active": "󰮯",
+            "default": "󰊠",
+            "urgent": "󰀨"
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 40,
+        "separate-outputs": true,
+        "rewrite": {
+            "": "󰇄  Hyprland"
+        }
+    },
+
+    "clock": {
+        "format": "󰥔  {:%H:%M   󰃭  %a %d %b}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "format": {
+                "months": "<b>{}</b>",
+                "days": "{}",
+                "weeks": "<b>W{}</b>",
+                "weekdays": "<b>{}</b>",
+                "today": "<b><u>{}</u></b>"
+            }
+        }
+    },
+
+    "mpris": {
+        "format": "{player_icon}  {title}",
+        "format-paused": "{status_icon}  <i>{title}</i>",
+        "max-length": 30,
+        "player-icons": {
+            "default": "󰎆",
+            "firefox": "󰈹",
+            "spotify": "󰓇"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        }
+    },
+
+    "custom/wallpaper": {
+        "format": "󰸉",
+        "tooltip-format": "Cambiar Wallpaper & Paleta (Click izq: selector | Click der: aleatorio)",
+        "on-click": "~/.config/scripts/wallpaper-theme.sh",
+        "on-click-right": "~/.config/scripts/wallpaper-theme.sh --random"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Mute",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀  Red",
+        "format-disconnected": "󰤭  Offline",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}"
+    },
+
+    "cpu": {
+        "interval": 3,
+        "format": "󰻠  {usage}%",
+        "on-click": "kitty -e btop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "{used:0.1f}GiB / {total:0.1f}GiB",
+        "on-click": "kitty -e btop"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "custom/notification": {
+        "tooltip-format": "Centro de notificaciones (SwayNC)",
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂚",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    }
+}

@@ -1,0 +1,97 @@
+/* SwayNC stylesheet powered by Matugen variables (see ~/.config/.AGENT) */
+@import "colors.css";
+
+* {
+    font-family: "MesloLGS Nerd Font", "MesloLGM Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+.control-center {
+    background-color: @surface;
+    color: @on_surface;
+    border: 2px solid @primary;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.notification-row {
+    outline: none;
+    margin: 6px 0;
+}
+
+.notification {
+    background-color: @surface_container;
+    color: @on_surface;
+    border: 1px solid @outline_variant;
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.notification.critical {
+    border: 2px solid @error;
+    background-color: @error_container;
+    color: @on_error_container;
+}
+
+.summary {
+    font-weight: 700;
+    color: @primary;
+}
+
+.time {
+    color: @on_surface_variant;
+    font-size: 11px;
+}
+
+.body {
+    color: @on_surface;
+}
+
+.close-button {
+    background-color: @surface_container_highest;
+    color: @on_surface;
+    border-radius: 8px;
+}
+
+.close-button:hover {
+    background-color: @error;
+    color: @on_error;
+}
+
+.widget-title,
+.widget-dnd,
+.widget-mpris,
+.widget-volume {
+    background-color: @surface_container;
+    color: @on_surface;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.widget-title > button {
+    background-color: @primary;
+    color: @on_primary;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 700;
+}
+
+.widget-title > button:hover {
+    background-color: @primary_container;
+    color: @on_primary_container;
+}
+
+.widget-dnd > switch {
+    background-color: @surface_container_highest;
+    border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+    background-color: @primary;
+}
