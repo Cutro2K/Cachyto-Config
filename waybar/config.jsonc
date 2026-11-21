@@ -23,7 +23,8 @@
         "cpu",
         "memory",
         "tray",
-        "custom/notification"
+        "custom/notification",
+        "custom/power"
     ],
 
     "custom/launcher": {
@@ -148,5 +149,11 @@
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
         "escape": true
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip-format": "Menú de sesión (Bloquear / Suspender / Apagar)",
+        "on-click": "~/.config/scripts/powermenu.sh"
     }
 }

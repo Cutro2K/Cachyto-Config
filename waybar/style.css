@@ -34,7 +34,8 @@ tooltip {
 #cpu,
 #memory,
 #tray,
-#custom-notification {
+#custom-notification,
+#custom-power {
     background-color: @surface_container;
     color: @on_surface;
     padding: 4px 12px;
@@ -131,4 +132,17 @@ tooltip {
     font-size: 15px;
     padding: 4px 13px;
     color: @primary;
+}
+
+#custom-power {
+    background-color: @error_container;
+    color: @on_error_container;
+    border-color: @error;
+    font-size: 15px;
+    padding: 4px 13px;
+}
+
+#custom-power:hover {
+    background-color: @error;
+    color: @on_error;
 }

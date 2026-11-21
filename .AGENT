@@ -33,15 +33,15 @@ Este archivo documenta la arquitectura, el workflow y el sistema de variables de
    * Wallpapers en `~/Pictures/Wallpapers/`.
    * Plantillas en `~/.config/matugen/templates/` y config en `~/.config/matugen/config.toml`.
    * Script orquestador en `~/.config/scripts/wallpaper-theme.sh`.
-4. **Fase 3 — Configs base del stack modular (Siguiente):**
-   * Crear configs funcionales y estilizadas para `waybar`, `rofi`, `swaync`, `hyprlock`, `starship` y `yazi`, **importando siempre** los archivos de colores generados por Matugen (cero colores HEX hardcodeados).
-5. **Fase 4 — Switch en Hyprland (Desactivar Noctalia en sesión):**
-   * Editar `~/.config/hypr/config/autostart.lua`: comentar `noctalia` y arrancar `awww-daemon`, `waybar`, `swaync` (y agente polkit si se instala `hyprpolkitagent`).
-   * Editar `~/.config/hypr/config/binds.lua`: apuntar atajos a `rofi`, `swaync-client`, `hyprlock`, `~/.config/scripts/wallpaper-theme.sh`, `grim`/`slurp`.
-   * Editar `~/.config/hypr/hyprland.lua` y `decorations.lua`: requerir `config.matugen-colors` y usar `COLORS.*`.
-   * Cambiar `kitty.conf` (`include themes/matugen.conf`) y `gtk-3.0/gtk.css` + `gtk-4.0/gtk.css` (`@import url("matugen.css");`).
-6. **Fase 5 — Ricing fino y pulido:**
-   * Ajustar `starship.toml`, `yazi`, `fastfetch`, `btop`, animaciones y reglas de ventana.
+4. **Fase 3 — Configs base del stack modular (Completada):**
+   * Configs creadas y validadas para `waybar`, `rofi`, `swaync`, `hyprlock`, `starship` y `yazi`, importando siempre los archivos de colores generados por Matugen (cero colores HEX hardcodeados).
+5. **Fase 4 — Switch en Hyprland (Completada):**
+   * `~/.config/hypr/config/autostart.lua`: quitado `noctalia`; ahora arranca `awww-daemon`, `waybar`, `swaync` y `~/.config/scripts/restore-wallpaper.sh`.
+   * `~/.config/hypr/config/binds.lua`: atajos migrados a `rofi`, `swaync-client`, `hyprlock`, `wallpaper-theme.sh`, `screenshot.sh`, `powermenu.sh`, `wpctl`, `playerctl`, `brightnessctl`.
+   * `~/.config/hypr/hyprland.lua` y `decorations.lua`: cargan `config.matugen-colors` y usan `COLORS.*`.
+   * `kitty.conf` (`include themes/matugen.conf`) y `gtk-3.0/gtk.css` + `gtk-4.0/gtk.css` (`@import url("matugen.css");`) activos.
+6. **Fase 5 — Ricing fino y pulido (Siguiente):**
+   * Ajustar detalles visuales de Waybar/Rofi/SwayNC, `fastfetch`, `btop`, temas Qt6/Dolphin, animaciones y reglas de ventana.
 
 ---
 
