@@ -10,7 +10,7 @@ Este archivo documenta la arquitectura, el workflow y el sistema de variables de
 * **Repositorio de dotfiles:** `~/.config` (symlink en `~/dotfiles`), con `.gitignore` en modo *whitelist*.
 * **Stack instalado:**
   * **Colores dinámicos:** `matugen` (v4.x, Material You / M3)
-  * **Wallpaper:** `awww` + `awww-daemon` *(renombre oficial de `swww`)*
+  * **Wallpaper (estático + animado):** `awww` + `awww-daemon` (imágenes y `.gif`/`.webp` animados) + `mpvpaper` (videos `.mp4`, `.webm`, `.mkv`) + `ffmpeg` (miniaturas para Rofi y frame para Matugen/Hyprlock)
   * **Barra:** `waybar`
   * **Launcher / Menús:** `rofi` (v2.1+, soporte nativo Wayland)
   * **Notificaciones:** `swaync`
@@ -48,14 +48,16 @@ Este archivo documenta la arquitectura, el workflow y el sistema de variables de
 ## 3. Pipeline de Colores Dinámicos
 
 ```text
-~/Pictures/Wallpapers/*
+~/Pictures/Wallpapers/* (.png, .jpg, .jpeg, .webp, .gif, .mp4, .webm, .mkv)
         │
         ▼
-~/.config/scripts/wallpaper-theme.sh [--random | /ruta/img | (Rofi picker)] [--mode dark|light]
+~/.config/scripts/wallpaper-theme.sh [--random | /ruta/media | (Rofi picker)] [--mode dark|light]
         │
-        ├──► Guarda ruta en ~/.cache/current_wallpaper y symlink ~/.cache/current_wallpaper.img
-        ├──► awww img <wallpaper> (transición animada)
-        ├──► matugen image <wallpaper> --source-color-index 0 -m <mode>
+        ├──► En Rofi: genera y cachea miniaturas PNG con ffmpeg en ~/.cache/wallpaper-thumbs/ para .gif y videos
+        ├──► Si es .gif o video (.mp4/.webm/.mkv): extrae frame full-res en ~/.cache/current_wallpaper_frame.png
+        ├──► Guarda ruta original en ~/.cache/current_wallpaper y symlink estático en ~/.cache/current_wallpaper.img
+        ├──► Si es video: lanza mpvpaper (sin audio, loop) | Si es imagen/GIF/WebP: detiene mpvpaper y usa awww img
+        ├──► matugen image <imagen_o_frame_png> --source-color-index 0 -m <mode>
         │       ├──► ~/.config/hypr/config/matugen-colors.lua
         │       ├──► ~/.config/hypr/hyprlock-colors.conf
         │       ├──► ~/.config/waybar/colors.css          (post_hook: pkill -USR2 waybar)

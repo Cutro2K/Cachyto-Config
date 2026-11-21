@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Dynamic wallpaper + Matugen color pipeline
+# Dynamic wallpaper + Matugen color pipeline (Static images, Animated GIF/WebP, and Videos)
 # Usage:
 #   wallpaper-theme.sh                       -> Rofi visual picker from ~/Pictures/Wallpapers
-#   wallpaper-theme.sh /path/to/image.jpg    -> Apply specific wallpaper
+#   wallpaper-theme.sh /path/to/media        -> Apply specific image, GIF, or video
 #   wallpaper-theme.sh --random              -> Pick random wallpaper
 #   wallpaper-theme.sh --mode light|dark     -> Set Material You mode (default: dark)
 #   wallpaper-theme.sh --scheme <scheme>     -> Set Matugen scheme (default: scheme-tonal-spot)
@@ -11,8 +11,10 @@ set -euo pipefail
 
 WALLPAPER_DIR="${HOME}/Pictures/Wallpapers"
 CACHE_DIR="${HOME}/.cache"
+THUMB_DIR="${CACHE_DIR}/wallpaper-thumbs"
 CURRENT_WALL_FILE="${CACHE_DIR}/current_wallpaper"
 CURRENT_WALL_LINK="${CACHE_DIR}/current_wallpaper.img"
+CURRENT_FRAME_PNG="${CACHE_DIR}/current_wallpaper_frame.png"
 
 MODE="dark"
 SCHEME="scheme-tonal-spot"
@@ -44,16 +46,50 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-mkdir -p "$WALLPAPER_DIR" "$CACHE_DIR"
+mkdir -p "$WALLPAPER_DIR" "$CACHE_DIR" "$THUMB_DIR"
+
+# Helper: find all supported wallpaper files (images, animated gif/webp, videos)
+list_wallpapers() {
+    find "$WALLPAPER_DIR" -maxdepth 2 -type f \( \
+        -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \
+        -o -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' \
+    \) | sort
+}
+
+# Helper: return a Rofi-compatible icon path (extracts & caches PNG thumb for gif/video)
+get_rofi_thumb() {
+    local file="$1"
+    local ext="${file##*.}"
+    ext="${ext,,}"
+
+    case "$ext" in
+        gif|mp4|webm|mkv)
+            local hash
+            hash="$(printf '%s' "$file" | md5sum | awk '{print $1}')"
+            local thumb="${THUMB_DIR}/${hash}.png"
+            if [[ ! -f "$thumb" ]]; then
+                ffmpeg -y -loglevel error -i "$file" -vframes 1 -vf "scale=320:-1" "$thumb" </dev/null || true
+            fi
+            if [[ -f "$thumb" ]]; then
+                printf '%s' "$thumb"
+            else
+                printf '%s' "$file"
+            fi
+            ;;
+        *)
+            printf '%s' "$file"
+            ;;
+    esac
+}
 
 # 1. Resolve wallpaper path
 if [[ "$RANDOM_PICK" == true ]]; then
-    WALLPAPER="$(find "$WALLPAPER_DIR" -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | shuf -n 1)"
+    WALLPAPER="$(list_wallpapers | shuf -n 1)"
 elif [[ -z "$WALLPAPER" ]]; then
-    # Build Rofi list with thumbnails
     CHOICE="$(
-        find "$WALLPAPER_DIR" -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort | while IFS= read -r img; do
-            printf '%s\0icon\x1f%s\n' "$(basename "$img")" "$img"
+        list_wallpapers | while IFS= read -r media; do
+            icon="$(get_rofi_thumb "$media")"
+            printf '%s\0icon\x1f%s\n' "$(basename "$media")" "$icon"
         done | rofi -dmenu -i -show-icons -p "Wallpaper"
     )"
     [[ -z "$CHOICE" ]] && exit 0
@@ -66,26 +102,46 @@ if [[ -z "$WALLPAPER" || ! -f "$WALLPAPER" ]]; then
 fi
 
 WALLPAPER="$(realpath "$WALLPAPER")"
+EXT="${WALLPAPER##*.}"
+EXT="${EXT,,}"
 
-# 2. Persist current wallpaper reference (useful for hyprlock & scripts)
+# 2. Prepare static frame for Matugen & Hyprlock if source is GIF or Video
+COLOR_SOURCE="$WALLPAPER"
+case "$EXT" in
+    gif|mp4|webm|mkv)
+        ffmpeg -y -loglevel error -i "$WALLPAPER" -vframes 1 "$CURRENT_FRAME_PNG" </dev/null
+        COLOR_SOURCE="$CURRENT_FRAME_PNG"
+        ;;
+esac
+
+# Persist current wallpaper reference (useful for autostart, hyprlock & scripts)
 printf '%s\n' "$WALLPAPER" > "$CURRENT_WALL_FILE"
-ln -sfn "$WALLPAPER" "$CURRENT_WALL_LINK"
+ln -sfn "$COLOR_SOURCE" "$CURRENT_WALL_LINK"
 
-# 3. Apply wallpaper via awww
-if ! pgrep -x awww-daemon >/dev/null 2>&1; then
-    awww-daemon >/dev/null 2>&1 &
-    sleep 0.4
-fi
-
-awww img "$WALLPAPER" \
-    --transition-type grow \
-    --transition-pos 0.5,0.5 \
-    --transition-step 90 \
-    --transition-fps 60 \
-    --transition-duration 1
+# 3. Apply wallpaper (mpvpaper for videos, awww for static & animated GIF/WebP)
+case "$EXT" in
+    mp4|webm|mkv)
+        pkill -x mpvpaper >/dev/null 2>&1 || true
+        mpvpaper -f -p -o "no-audio loop --panscan=1.0" '*' "$WALLPAPER" >/dev/null 2>&1
+        ;;
+    *)
+        # Stop mpvpaper if a video was previously active so it doesn't cover awww
+        pkill -x mpvpaper >/dev/null 2>&1 || true
+        if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+            awww-daemon >/dev/null 2>&1 &
+            sleep 0.4
+        fi
+        awww img "$WALLPAPER" \
+            --transition-type grow \
+            --transition-pos 0.5,0.5 \
+            --transition-step 90 \
+            --transition-fps 60 \
+            --transition-duration 1
+        ;;
+esac
 
 # 4. Generate Material You color files via Matugen (also runs post_hooks for waybar, swaync, kitty)
-matugen image "$WALLPAPER" \
+matugen image "$COLOR_SOURCE" \
     --source-color-index 0 \
     --mode "$MODE" \
     --type "$SCHEME"
@@ -97,5 +153,5 @@ fi
 
 # 6. Optional notification
 if command -v notify-send >/dev/null 2>&1; then
-    notify-send -a "Theme" -i "$WALLPAPER" "Wallpaper & Colores actualizados" "$(basename "$WALLPAPER") ($MODE)" || true
+    notify-send -a "Theme" -i "$COLOR_SOURCE" "Wallpaper & Colores actualizados" "$(basename "$WALLPAPER") ($MODE)" || true
 fi
