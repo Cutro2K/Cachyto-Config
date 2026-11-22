@@ -102,6 +102,16 @@ if [[ -z "$WALLPAPER" || ! -f "$WALLPAPER" ]]; then
 fi
 
 WALLPAPER="$(realpath "$WALLPAPER")"
+
+# If selected from Matuwall's animated proxy cache (~/.cache/matuwall-proxies/<orig>.png),
+# resolve back to the actual animated file (.gif, .mp4, .webm, .mkv) in ~/Pictures/Wallpapers
+if [[ "$WALLPAPER" == "${CACHE_DIR}/matuwall-proxies/"*.png ]]; then
+    ORIG_NAME="$(basename "$WALLPAPER" .png)"
+    if [[ -f "${WALLPAPER_DIR}/${ORIG_NAME}" ]]; then
+        WALLPAPER="$(realpath "${WALLPAPER_DIR}/${ORIG_NAME}")"
+    fi
+fi
+
 EXT="${WALLPAPER##*.}"
 EXT="${EXT,,}"
 

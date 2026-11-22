@@ -2,9 +2,9 @@
 
 hl.config({
     general = {
-        gaps_in = 4,
-        gaps_out = 10,
-        border_size = 2,
+        gaps_in = 10,
+        gaps_out = 15,
+        border_size = 0,
         extend_border_grab_area = 10,
         resize_on_border = true,
         col = {

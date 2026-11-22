@@ -55,7 +55,7 @@ hl.window_rule({
 --   special: AI (Antigravity / AI tools)
 hl.window_rule({ match = { class = "^(firefox|zen|brave-browser|chromium|google-chrome)$" }, workspace = "1" })
 hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2" })
-hl.window_rule({ match = { class = "^(code|code-oss|vscodium|codium|cursor|zed|dev\\.zed\\.Zed|jetbrains-.*)$" }, workspace = "3" })
+hl.window_rule({ match = { class = "^(com.microsoft.VSCode|code-oss|vscodium|codium|cursor|zed|dev\\.zed\\.Zed|jetbrains-.*)$" }, workspace = "3" })
 hl.window_rule({ match = { class = "^([Ss]potify|com\\.spotify\\.Client|rhythmbox|elisa)$" }, workspace = "4" })
 hl.window_rule({ match = { class = "^(obsidian|md\\.obsidian\\.Obsidian|Logseq)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^([Aa]ntigravity|claude|chatgpt|lmstudio|ollama.*)$" }, workspace = "special" })

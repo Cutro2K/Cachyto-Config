@@ -73,8 +73,8 @@
 
     "custom/wallpaper": {
         "format": "󰸉",
-        "tooltip-format": "Cambiar Wallpaper & Paleta (Click izq: selector | Click der: aleatorio)",
-        "on-click": "~/.config/scripts/wallpaper-theme.sh",
+        "tooltip-format": "Cambiar Wallpaper & Paleta (Click izq: Matuwall | Click der: aleatorio)",
+        "on-click": "~/.config/scripts/matuwall-picker.sh",
         "on-click-right": "~/.config/scripts/wallpaper-theme.sh --random"
     },
 
