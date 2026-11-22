@@ -54,7 +54,7 @@ hl.window_rule({
 --   5: Notes (Obsidian)
 --   special: AI (Antigravity / AI tools)
 hl.window_rule({ match = { class = "^(firefox|zen|brave-browser|chromium|google-chrome)$" }, workspace = "1" })
-hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2" })
+hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2", opacity = 0.8 })
 hl.window_rule({ match = { class = "^(com.microsoft.VSCode|code-oss|vscodium|codium|cursor|zed|dev\\.zed\\.Zed|jetbrains-.*)$" }, workspace = "3" })
 hl.window_rule({ match = { class = "^([Ss]potify|com\\.spotify\\.Client|rhythmbox|elisa)$" }, workspace = "4" })
 hl.window_rule({ match = { class = "^(obsidian|md\\.obsidian\\.Obsidian|Logseq)$" }, workspace = "5" })

@@ -24,8 +24,7 @@ configuration {
 window {
     width: 640px;
     background-color: @surface;
-    border: 2px solid;
-    border-color: @primary;
+    border: 0px;
     border-radius: 16px;
     padding: 18px;
 }
@@ -37,8 +36,7 @@ mainbox {
 
 inputbar {
     background-color: @surface-container-high;
-    border: 1px solid;
-    border-color: @outline-variant;
+    border: 0px;
     border-radius: 12px;
     padding: 12px 16px;
     spacing: 12px;

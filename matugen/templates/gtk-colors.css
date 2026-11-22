@@ -26,3 +26,21 @@
 
 @define-color destructive_bg_color {{colors.error.default.hex}};
 @define-color destructive_fg_color {{colors.on_error.default.hex}};
+
+/* Remove 1px colored/shaded CSD/SSD window borders drawn by adw-gtk3 & GTK4 */
+decoration,
+decoration:backdrop,
+.tiled decoration,
+.tiled decoration:backdrop,
+.tiled-top decoration,
+.tiled-right decoration,
+.tiled-bottom decoration,
+.tiled-left decoration,
+.ssd decoration,
+.ssd decoration:backdrop,
+window.csd,
+window.csd:backdrop {
+    box-shadow: none;
+    border: none;
+    outline: none;
+}
