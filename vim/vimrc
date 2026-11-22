@@ -1,0 +1,13 @@
+" Minimal Vim config synchronized with Matugen 16-color terminal palette
+set nocompatible
+set notermguicolors
+set t_Co=16
+set number
+set relativenumber
+
+if filereadable(expand('~/.config/vim/matugen-mode.vim'))
+    source ~/.config/vim/matugen-mode.vim
+endif
+
+syntax on
+colorscheme default

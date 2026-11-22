@@ -32,6 +32,10 @@ input_path = "~/.config/matugen/templates/kitty-colors.conf"
 output_path = "~/.config/kitty/themes/matugen.conf"
 post_hook = "pgrep -x kitty >/dev/null && pkill -USR1 kitty || true"
 
+[templates.vim]
+input_path = "~/.config/matugen/templates/vim-mode.vim"
+output_path = "~/.config/vim/matugen-mode.vim"
+
 [templates.gtk3]
 input_path = "~/.config/matugen/templates/gtk-colors.css"
 output_path = "~/.config/gtk-3.0/matugen.css"
