@@ -8,51 +8,36 @@
     "spacing": 4,
 
     "modules-left": [
-        "custom/launcher",
-        "hyprland/workspaces",
-        "hyprland/window"
+	"clock",
+	"mpris"
     ],
     "modules-center": [
-        "clock",
-        "mpris"
+        "hyprland/workspaces"
     ],
     "modules-right": [
-        "custom/wallpaper",
         "pulseaudio",
         "network",
         "cpu",
         "memory",
-        "tray",
         "custom/notification",
         "custom/power"
     ],
-
-    "custom/launcher": {
-        "format": "󰣇",
-        "tooltip-format": "Abrir aplicaciones (Rofi)",
-        "on-click": "rofi -show drun"
-    },
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
         "all-outputs": true,
-        "persistent-workspaces": {
-            "*": 5
-        },
+        "sort-by-number": true,
+        "show-special": true,
         "format-icons": {
-            "active": "󰮯",
-            "default": "󰊠",
-            "urgent": "󰀨"
-        }
-    },
-
-    "hyprland/window": {
-        "format": "{title}",
-        "max-length": 40,
-        "separate-outputs": true,
-        "rewrite": {
-            "": "󰇄  Hyprland"
+            "1": "󰈹",
+            "2": "󰆍",
+            "3": "󰨞",
+            "4": "󰓇",
+            "5": "󰠮",
+            "special": "󰚩",
+            "urgent": "󰀨",
+            "default": "󰊠"
         }
     },
 

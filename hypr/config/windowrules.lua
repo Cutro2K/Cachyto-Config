@@ -46,6 +46,20 @@ hl.window_rule({
 })
 
 -- Apps
+-- Dedicated Category Workspaces:
+--   1: Web (Firefox)
+--   2: Console (Kitty / Alacritty)
+--   3: Code (VS Code / VSCodium / Zed / JetBrains)
+--   4: Music (Spotify)
+--   5: Notes (Obsidian)
+--   special: AI (Antigravity / AI tools)
+hl.window_rule({ match = { class = "^(firefox|zen|brave-browser|chromium|google-chrome)$" }, workspace = "1" })
+hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2" })
+hl.window_rule({ match = { class = "^(code|code-oss|vscodium|codium|cursor|zed|dev\\.zed\\.Zed|jetbrains-.*)$" }, workspace = "3" })
+hl.window_rule({ match = { class = "^([Ss]potify|com\\.spotify\\.Client|rhythmbox|elisa)$" }, workspace = "4" })
+hl.window_rule({ match = { class = "^(obsidian|md\\.obsidian\\.Obsidian|Logseq)$" }, workspace = "5" })
+hl.window_rule({ match = { class = "^([Aa]ntigravity|claude|chatgpt|lmstudio|ollama.*)$" }, workspace = "special" })
+
 hl.window_rule({ match = { class = "^(.*\\.exe)$", float = true }, monitor = PRIMARY_MONITOR, center = true, fullscreen_state = 0 })
 hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true, monitor = PRIMARY_MONITOR })
 hl.window_rule({ match = { class = "^(vesktop|discord)$" }, monitor = PRIMARY_MONITOR })
