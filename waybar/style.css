@@ -45,6 +45,7 @@ tooltip {
 #network,
 #cpu,
 #memory,
+#custom-btop,
 #tray,
 #custom-notification,
 #custom-power {
@@ -131,6 +132,7 @@ tooltip {
 }
 
 #custom-wallpaper,
+#custom-btop,
 #custom-notification,
 #custom-power {
     font-size: 14px;
@@ -142,6 +144,7 @@ tooltip {
 #network:hover,
 #cpu:hover,
 #memory:hover,
+#custom-btop:hover,
 #custom-notification:hover {
     background-color: @surface_container_high;
     color: @primary;
