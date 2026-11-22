@@ -54,7 +54,7 @@ hl.window_rule({
 --   5: Notes (Obsidian)
 --   special: AI (Antigravity / AI tools)
 hl.window_rule({ match = { class = "^(firefox|zen|brave-browser|chromium|google-chrome)$" }, workspace = "1" })
-hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2", opacity = 0.8 })
+hl.window_rule({ match = { class = "^(kitty|Alacritty|ghostty|foot|org\\.wezfurlong\\.wezterm)$" }, workspace = "2" })
 hl.window_rule({ match = { class = "^(com.microsoft.VSCode|code-oss|vscodium|codium|cursor|zed|dev\\.zed\\.Zed|jetbrains-.*)$" }, workspace = "3" })
 hl.window_rule({ match = { class = "^([Ss]potify|com\\.spotify\\.Client|rhythmbox|elisa)$" }, workspace = "4" })
 hl.window_rule({ match = { class = "^(obsidian|md\\.obsidian\\.Obsidian|Logseq)$" }, workspace = "5" })
@@ -85,7 +85,7 @@ hl.window_rule({
 local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
 
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
-hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- Override opacity in favor of terminal settings for opacity. If your terminal doesn't support transparency, you can remove this rule.
+hl.window_rule({ match = { class = terminals }, opacity = "1.0 override", no_blur = true }) -- Keep text 100% opaque (kitty handles background_opacity) and disable blur on terminals.
 hl.window_rule({ match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" }, opacity = "1.0 override" })
 
 -- Float Utility Windows
