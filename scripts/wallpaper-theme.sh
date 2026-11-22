@@ -16,7 +16,7 @@ CURRENT_WALL_FILE="${CACHE_DIR}/current_wallpaper"
 CURRENT_WALL_LINK="${CACHE_DIR}/current_wallpaper.img"
 CURRENT_FRAME_PNG="${CACHE_DIR}/current_wallpaper_frame.png"
 
-MODE="dark"
+MODE="auto"
 SCHEME="scheme-tonal-spot"
 RANDOM_PICK=false
 WALLPAPER=""
@@ -144,7 +144,18 @@ case "$EXT" in
         ;;
 esac
 
-# 4. Generate Material You color files via Matugen (also runs post_hooks for waybar, swaync, kitty)
+# 4. Auto-detect light vs dark mode from wallpaper luminance when MODE="auto"
+if [[ "$MODE" == "auto" ]]; then
+    TOP_LUMA="$(ffmpeg -v error -i "$COLOR_SOURCE" -vf "crop=iw:ih*0.35:0:0,format=gray,scale=1:1:flags=area" -frames:v 1 -f rawvideo - | od -An -tu1 | tr -d ' ' || echo 0)"
+    FULL_LUMA="$(ffmpeg -v error -i "$COLOR_SOURCE" -vf "format=gray,scale=1:1:flags=area" -frames:v 1 -f rawvideo - | od -An -tu1 | tr -d ' ' || echo 0)"
+    if [[ "${TOP_LUMA:-0}" -ge 170 || "${FULL_LUMA:-0}" -ge 135 ]]; then
+        MODE="light"
+    else
+        MODE="dark"
+    fi
+fi
+
+# 5. Generate Material You color files via Matugen (also runs post_hooks for waybar, swaync, kitty)
 matugen image "$COLOR_SOURCE" \
     --source-color-index 0 \
     --mode "$MODE" \
@@ -153,9 +164,4 @@ matugen image "$COLOR_SOURCE" \
 # 5. Reload Hyprland so Lua border colors refresh
 if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     hyprctl reload >/dev/null 2>&1 || true
-fi
-
-# 6. Optional notification
-if command -v notify-send >/dev/null 2>&1; then
-    notify-send -a "Theme" -i "$COLOR_SOURCE" "Wallpaper & Colores actualizados" "$(basename "$WALLPAPER") ($MODE)" || true
 fi

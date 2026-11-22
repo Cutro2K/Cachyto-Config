@@ -1,5 +1,5 @@
 /* Waybar stylesheet: straight full-width bar with bottom drop shadow
- * Powered by Matugen variables (see ~/.config/.AGENT)
+ * Auto-adapts to Light & Dark wallpapers via Matugen semantic tokens (see ~/.config/.AGENT)
  */
 @import "colors.css";
 
@@ -22,10 +22,10 @@ window#waybar {
 window#waybar > box {
     background-color: @surface;
     color: @on_surface;
-    border-bottom: 1px solid alpha(@outline_variant, 0.55);
+    border-bottom: 1px solid alpha(@outline_variant, 0.7);
     padding: 4px 12px;
-    margin-bottom: 12px;
-    box-shadow: 0px 4px 10px 0px alpha(@shadow, 0.45);
+    margin-bottom: 10px;
+    box-shadow: 0px 4px 6px 0px alpha(@shadow, 0.35);
 }
 
 tooltip {
@@ -63,26 +63,27 @@ tooltip {
 }
 
 #custom-launcher:hover {
+    background-color: @surface_container_high;
     color: @on_surface;
 }
 
-/* Crisp square workspaces (matching reference structure) */
+/* Crisp square workspaces with balanced contrast in both light and dark modes */
 #workspaces {
     padding: 0px 4px;
 }
 
 #workspaces button {
-    padding: 1px 7px;
+    padding: 1px 8px;
     margin: 0px 2px;
-    color: @on_surface_variant;
-    background-color: @surface_container_low;
+    color: @on_surface;
+    background-color: @surface_container_high;
     border-radius: 0px;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 #workspaces button.empty {
     background-color: transparent;
-    color: alpha(@on_surface_variant, 0.55);
+    color: @outline;
 }
 
 #workspaces button.active {
@@ -92,7 +93,7 @@ tooltip {
 }
 
 #workspaces button:hover {
-    background-color: @surface_container_high;
+    background-color: @surface_container_highest;
     color: @on_surface;
 }
 
