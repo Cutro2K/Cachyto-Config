@@ -1,28 +1,41 @@
-/* Waybar stylesheet powered by Matugen variables (see ~/.config/.AGENT) */
+/* Waybar stylesheet: straight full-width bar with bottom drop shadow
+ * Powered by Matugen variables (see ~/.config/.AGENT)
+ */
 @import "colors.css";
 
 * {
     border: none;
-    border-radius: 12px;
+    border-radius: 0px;
     font-family: "MesloLGS Nerd Font", "MesloLGM Nerd Font", sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     min-height: 0;
 }
 
+/* Transparent outer window so the bottom box-shadow can render without clipping */
 window#waybar {
     background: transparent;
     color: @on_surface;
+}
+
+/* Main straight bar container with bottom drop shadow */
+window#waybar > box {
+    background-color: @surface;
+    color: @on_surface;
+    border-bottom: 1px solid alpha(@outline_variant, 0.55);
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0px 4px 10px 0px alpha(@shadow, 0.45);
 }
 
 tooltip {
     background-color: @surface_container_high;
     color: @on_surface;
     border: 1px solid @outline_variant;
-    border-radius: 12px;
+    border-radius: 4px;
 }
 
-/* Base pill style for modules */
+/* Flat inline modules inside the unified straight bar */
 #custom-launcher,
 #workspaces,
 #window,
@@ -36,47 +49,50 @@ tooltip {
 #tray,
 #custom-notification,
 #custom-power {
-    background-color: @surface_container;
+    background-color: transparent;
     color: @on_surface;
-    padding: 4px 12px;
-    margin: 2px 0;
-    border: 1px solid @outline_variant;
-    transition: all 0.2s ease;
+    padding: 2px 8px;
+    margin: 0px;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 #custom-launcher {
-    background-color: @primary;
-    color: @on_primary;
-    font-size: 16px;
-    padding: 4px 14px;
-    border-color: @primary;
+    color: @primary;
+    font-size: 15px;
+    padding: 2px 10px 2px 4px;
 }
 
 #custom-launcher:hover {
-    background-color: @primary_container;
-    color: @on_primary_container;
+    color: @on_surface;
 }
 
+/* Crisp square workspaces (matching reference structure) */
 #workspaces {
-    padding: 2px 6px;
+    padding: 0px 4px;
 }
 
 #workspaces button {
-    padding: 2px 8px;
-    margin: 2px;
+    padding: 1px 7px;
+    margin: 0px 2px;
     color: @on_surface_variant;
+    background-color: @surface_container_low;
+    border-radius: 0px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#workspaces button.empty {
     background-color: transparent;
-    border-radius: 8px;
-    transition: all 0.2s ease;
+    color: alpha(@on_surface_variant, 0.55);
 }
 
 #workspaces button.active {
     background-color: @primary;
     color: @on_primary;
+    font-weight: 700;
 }
 
 #workspaces button:hover {
-    background-color: @surface_container_highest;
+    background-color: @surface_container_high;
     color: @on_surface;
 }
 
@@ -86,27 +102,25 @@ tooltip {
 }
 
 #window {
-    color: @on_surface_variant;
+    color: @on_surface;
+    padding-left: 10px;
 }
 
 #clock {
-    background-color: @surface_container_high;
-    color: @primary;
-    border-color: @primary;
-    padding: 4px 16px;
+    color: @on_surface;
+    font-weight: 600;
 }
 
 #mpris {
-    background-color: @tertiary_container;
-    color: @on_tertiary_container;
-    border-color: @tertiary;
+    color: @on_surface_variant;
+    padding-left: 10px;
 }
 
-#custom-wallpaper {
-    background-color: @secondary_container;
-    color: @on_secondary_container;
-    font-size: 15px;
-    padding: 4px 13px;
+#custom-wallpaper,
+#custom-notification,
+#custom-power {
+    font-size: 14px;
+    padding: 2px 7px;
 }
 
 #custom-wallpaper:hover,
@@ -115,31 +129,20 @@ tooltip {
 #cpu:hover,
 #memory:hover,
 #custom-notification:hover {
-    background-color: @surface_container_highest;
-    border-color: @primary;
+    background-color: @surface_container_high;
+    color: @primary;
 }
 
 #pulseaudio.muted {
-    background-color: @error_container;
-    color: @on_error_container;
+    color: @error;
 }
 
 #network.disconnected {
     color: @error;
 }
 
-#custom-notification {
-    font-size: 15px;
-    padding: 4px 13px;
-    color: @primary;
-}
-
 #custom-power {
-    background-color: @error_container;
-    color: @on_error_container;
-    border-color: @error;
-    font-size: 15px;
-    padding: 4px 13px;
+    color: @on_surface;
 }
 
 #custom-power:hover {
