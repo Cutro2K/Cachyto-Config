@@ -7,9 +7,9 @@
 }
 
 .control-center {
-    background-color: @surface;
+    background-color: alpha(@surface, 0.80);
+    border: 1px solid @outline_variant;
     color: @on_surface;
-    border: 2px solid @primary;
     border-radius: 16px;
     padding: 14px;
 }

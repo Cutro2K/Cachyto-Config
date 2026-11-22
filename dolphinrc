@@ -1,0 +1,43 @@
+[CompactMode]
+FontWeight=50
+
+[DetailsMode]
+PreviewSize=22
+
+[General]
+BrowseThroughArchives=true
+EditableUrl=false
+FilterBar=false
+GlobalViewProps=true
+HomeUrl=file:///home/cutro2k
+RememberOpenedTabs=true
+ShowFullPath=false
+ShowFullPathInTitlebar=true
+ShowSpaceInfo=true
+ShowToolTips=true
+SortingChoice=CaseInsensitiveSorting
+UseTabForSwitchingSplitView=true
+Version=202
+ViewPropsTimestamp=2026,11,21,15,42,26.416
+
+[IconsMode]
+IconSize=64
+MaximumTextLines=2
+PreviewSize=80
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Disabled
+
+[PlacesPanel]
+IconSize=22
+
+[PreviewSettings]
+Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,svgthumbnail,ffmpegthumbs
+
+[UiSettings]
+ColorScheme=Matugen

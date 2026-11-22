@@ -33,6 +33,7 @@
 !/qt5ct/
 !/qt6ct/
 !/kdeglobals
+!/dolphinrc
 
 # Exclude runtime/state/cache files inside tracked directories
 /fish/fish_variables

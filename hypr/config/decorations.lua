@@ -2,8 +2,8 @@
 
 hl.config({
     general = {
-        gaps_in = 10,
-        gaps_out = 15,
+        gaps_in = 15,
+        gaps_out = 20,
         border_size = 0,
         extend_border_grab_area = 10,
         resize_on_border = true,

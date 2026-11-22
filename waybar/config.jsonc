@@ -18,7 +18,8 @@
     "modules-right": [
         "pulseaudio",
         "network",
-        "custom/btop",
+        "cpu",
+        "memory",
         "custom/notification",
         "custom/power"
     ],
@@ -35,7 +36,6 @@
             "3": "󰨞",
             "4": "󰓇",
             "5": "󰠮",
-            "6": "󰒓",
             "special": "󰚩",
             "urgent": "󰀨",
             "default": "󰊠"
@@ -106,10 +106,17 @@
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}"
     },
 
-    "custom/btop": {
-        "format": "󰒓",
-        "tooltip-format": "Monitor del sistema (btop — Workspace 6)",
-        "on-click": "pgrep -f 'kitty --class btop' >/dev/null || kitty --class btop -e btop &"
+    "cpu": {
+        "interval": 3,
+        "format": "󰻠  {usage}%",
+        "on-click": "kitty -e btop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "{used:0.1f}GiB / {total:0.1f}GiB",
+        "on-click": "kitty -e btop"
     },
 
     "tray": {
