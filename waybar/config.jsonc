@@ -19,6 +19,7 @@
         "pulseaudio",
         "network",
         "cpu",
+        "custom/gpu",
         "memory",
         "custom/notification",
         "custom/power"
@@ -109,6 +110,14 @@
     "cpu": {
         "interval": 3,
         "format": "󰻠  {usage}%",
+        "on-click": "kitty -e btop"
+    },
+
+    "custom/gpu": {
+        "interval": 3,
+        "exec": "/home/cutro2k/.config/scripts/waybar-gpu.sh",
+        "return-type": "json",
+        "format": "{}",
         "on-click": "kitty -e btop"
     },
 

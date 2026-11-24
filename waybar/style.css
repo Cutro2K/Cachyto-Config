@@ -44,6 +44,7 @@ tooltip {
 #pulseaudio,
 #network,
 #cpu,
+#custom-gpu,
 #memory,
 #tray,
 #custom-notification,
@@ -75,7 +76,7 @@ tooltip {
     padding: 1px 8px;
     margin: 0px 2px;
     color: @on_surface;
-    background-color: @surface_container_high;
+    background-color: transparent;
     border-radius: 0px;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -86,8 +87,7 @@ tooltip {
 }
 
 #workspaces button.active {
-    background-color: @primary;
-    color: @on_primary;
+    color: @primary;
     font-weight: 700;
 }
 
@@ -141,6 +141,7 @@ tooltip {
 #pulseaudio:hover,
 #network:hover,
 #cpu:hover,
+#custom-gpu:hover,
 #memory:hover,
 #custom-notification:hover {
     background-color: @surface_container_high;
