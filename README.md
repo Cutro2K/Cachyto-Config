@@ -2,6 +2,12 @@
 
 Configuración completa, modular y automatizada para **Hyprland (Wayland)** con generación dinámica de paletas de colores **Material You (Modo Claro / Oscuro automático según el wallpaper)** sincronizada en todo el escritorio: Hyprland, Waybar, Rofi, SwayNC, Hyprlock, Matuwall, Kitty, Vim, GTK 3/4 y Dolphin (Qt6/KDE).
 
+## Showcase
+
+[![Showcase Preview](assets/showcase-preview.webp)](assets/showcase.mp4)
+
+> **[▶ Ver / descargar video completo en 1080p 60fps con audio (`assets/showcase.mp4`)](assets/showcase.mp4)**
+
 ---
 
 ## 1. Arquitectura y Aplicaciones del Setup
@@ -69,7 +75,7 @@ Como el repositorio apunta directamente al contenido de `~/.config` (con `.gitig
 mkdir -p ~/.config
 cd ~/.config
 git init -b main
-git remote add origin https://github.com/<TU_USUARIO>/<TU_REPO>.git
+git remote add origin https://github.com/Cutro2K/Cachyto-Config.git
 git fetch origin
 git checkout -f main
 ln -sfn ~/.config ~/dotfiles

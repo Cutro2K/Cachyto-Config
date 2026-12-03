@@ -5,6 +5,7 @@
 !/.gitignore
 !/.AGENT
 !/README.md
+!/assets/
 !/scripts/
 
 # Window Manager & Shell Desktop Stack
