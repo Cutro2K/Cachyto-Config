@@ -59,7 +59,7 @@ hl.window_rule({ match = { class = "^(com.microsoft.VSCode|code-oss|vscodium|cod
 hl.window_rule({ match = { class = "^([Ss]potify|com\\.spotify\\.Client|rhythmbox|elisa)$" }, workspace = "4" })
 hl.window_rule({ match = { class = "^(obsidian|md\\.obsidian\\.Obsidian|Logseq)$" }, workspace = "5" })
 hl.window_rule({ match = { class = "^([Aa]ntigravity|claude|chatgpt|lmstudio|ollama.*)$" }, workspace = "special" })
-
+hl.window_rule({ match = {class = "org.mozilla.Thunderbird"}, workspace = 7, float = true, size = {"monitor_w*0.90", "monitor_h*0.90"}})
 hl.window_rule({ match = { class = "^(.*\\.exe)$", float = true }, monitor = PRIMARY_MONITOR, center = true, fullscreen_state = 0 })
 hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true, monitor = PRIMARY_MONITOR })
 hl.window_rule({ match = { class = "^(vesktop|discord)$" }, monitor = PRIMARY_MONITOR })

@@ -118,6 +118,9 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/scripts/screenshot
 hl.bind("Print",                   hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh region"))
 hl.bind(mainMod .. " + Print",     hl.dsp.exec_cmd("~/.config/scripts/screenshot.sh full"))
 
+-- Screen Recorder (wf-recorder + rofi)
+hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("~/.local/scripts/screenrecorder.sh"))
+
 -- Dynamic Wallpaper & Matugen Theming (Matuwall carousel + legacy Rofi picker fallback)
 hl.bind(mainMod .. " + SHIFT + W",           hl.dsp.exec_cmd("~/.config/scripts/matuwall-picker.sh"))
 hl.bind(mainMod .. " + CONTROL + SHIFT + W", hl.dsp.exec_cmd("~/.config/scripts/wallpaper-theme.sh"))
@@ -125,6 +128,9 @@ hl.bind(mainMod .. " + CONTROL + W",         hl.dsp.exec_cmd("~/.config/scripts/
 
 -- Reload Waybar
 hl.bind(mainMod .. " + SHIFT + B",   hl.dsp.exec_cmd("pkill -x waybar && waybar &"))
+
+-- Audio Capture (rhisper)
+hl.bind(mainMod .. " + CONTROL + R", hl.dsp.exec_cmd("sh -c '. ~/.config/rhisper/env && exec rhisper'"))
 
 -------------------------------
 ---- WORKSPACES & MONITORS ----

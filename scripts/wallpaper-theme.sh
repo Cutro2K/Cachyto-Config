@@ -171,11 +171,6 @@ matugen image "$COLOR_SOURCE" \
     --mode "$MODE" \
     --type "$SCHEME"
 
-# 6. Live-reload Qt6ct / KDE apps (Dolphin) after all Matugen templates are written
-if [[ -x "${HOME}/.config/scripts/reload-qt-kde.sh" ]]; then
-    "${HOME}/.config/scripts/reload-qt-kde.sh" || true
-fi
-
 # 5. Reload Hyprland so Lua border colors refresh
 if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     hyprctl reload >/dev/null 2>&1 || true
